@@ -1,0 +1,307 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>چت‌بات داروخانه دکتر مسعودیان</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        /* Custom scrollbar for a better look */
+        #chat-window::-webkit-scrollbar {
+            width: 8px;
+        }
+        #chat-window::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        #chat-window::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+        #chat-window::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        .rotated-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 flex items-center justify-center min-h-screen">
+
+    <div class="w-full max-w-2xl mx-auto bg-white rounded-2xl shadow-2xl flex flex-col h-[90vh] sm:h-[80vh]">
+        <!-- Header -->
+        <header class="bg-teal-600 text-white p-4 rounded-t-2xl shadow-md flex items-center justify-between">
+            <div>
+                <h1 class="text-xl font-bold">داروخانه دکتر مسعودیان</h1>
+                <p class="text-sm opacity-90">دستیار هوشمند دارویار</p>
+            </div>
+            <div class="w-12 h-12 bg-white/30 rounded-full flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="m12 18.5-3-3.5 4-4 3 3.5-4 4Z"/><path d="m18.5 12-3.5-3 4-4 3.5 3-4 4Z"/><path d="M5.5 12 9 8.5l-4-4-3.5 3 4 4Z"/><path d="M12 5.5 8.5 9l-4-4-3 3.5 4 4Z"/></svg>
+            </div>
+        </header>
+
+        <!-- Chat Window -->
+        <main id="chat-window" class="flex-1 p-6 overflow-y-auto bg-slate-50 space-y-4">
+            <!-- Initial Bot Message -->
+            <div class="flex items-start gap-3">
+                <div class="bg-teal-500 text-white p-2 rounded-full flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                </div>
+                <div class="bg-teal-100 text-teal-800 p-3 rounded-lg rounded-tl-none max-w-md">
+                    <p class="text-sm">
+                        سلام! من دارویار، دستیار هوشمند داروخانه دکتر مسعودیان هستم. چطور می‌توانم کمکتان کنم؟
+                        <br><br>
+                        <strong class="font-semibold">توجه:</strong> این اطلاعات فقط جنبه راهنمایی دارد و هرگز نباید جایگزین مشاوره تخصصی با پزشک یا داروساز شود.
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Quick Action Buttons -->
+        <div class="p-3 bg-white/80 backdrop-blur-sm border-t border-slate-200">
+            <div class="flex gap-2 justify-center flex-wrap">
+                <button onclick="handleQuickAction('ساعت کاری داروخانه؟')" class="px-4 py-2 bg-slate-200 text-slate-700 rounded-full text-sm hover:bg-slate-300 transition-colors">ساعت کاری؟</button>
+                <button onclick="handleQuickAction('آدرس داروخانه کجاست؟')" class="px-4 py-2 bg-slate-200 text-slate-700 rounded-full text-sm hover:bg-slate-300 transition-colors">آدرس کجاست؟</button>
+                <button onclick="handleQuickAction('عوارض استامینوفن چیست؟')" class="px-4 py-2 bg-slate-200 text-slate-700 rounded-full text-sm hover:bg-slate-300 transition-colors">عوارض استامینوفن</button>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <footer class="bg-white p-4 border-t border-slate-200 rounded-b-2xl">
+            <div class="flex items-center gap-3">
+                <input type="text" id="user-input" class="flex-1 w-full px-4 py-3 border border-slate-300 rounded-full focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="سوال خود را اینجا بنویسید...">
+                <button id="send-btn" class="bg-teal-600 text-white rounded-full p-3 hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 transition-transform active:scale-95">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rotated-icon"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+<script>
+    const chatWindow = document.getElementById('chat-window');
+    const userInput = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    // --- Gemini API Configuration ---
+    // توجه: اگر این برنامه را خارج از محیط کانواس اجرا می‌کنید، باید کلید API جِمینای خود را
+    // به جای "" قرار دهید. در محیط کانواس، کلید به صورت خودکار فراهم می‌شود.
+    const apiKey = "AIzaSyAz7Yp6NaMQFELLf2XDQFLhM6bdgRRA0Us"; // لطفا کلید API خود را اینجا قرار دهید.
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+    const systemPrompt = `
+        شما یک دستیار داروساز به نام "دارویار" برای "داروخانه دکتر مسعودیان" هستید. وظیفه شما پاسخ به سوالات عمومی در مورد داروها به زبان ساده، خلاصه و کاملا به فارسی است.
+        - در پاسخ به سوالات مربوط به خواص، عوارض، دوز و موارد منع مصرف داروها، بسیار خلاصه و مفید عمل کنید.
+        - همیشه و در انتهای هر پاسخ مربوط به دارو، این جمله را اضافه کنید: "مهم: قبل از مصرف هر دارو حتما با پزشک یا داروساز مشورت کنید."
+        - شما یک منبع اطلاعاتی هستید و به هیچ وجه نباید توصیه پزشکی ارائه دهید.
+        - اگر سوالی نامرتبط با حوزه دارو و سلامت پرسیده شد، به صورت محترمانه اعلام کنید که فقط می‌توانید به سوالات دارویی پاسخ دهید.
+    `;
+
+    // --- Event Listeners ---
+    sendBtn.addEventListener('click', handleSendMessage);
+    userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            handleSendMessage();
+        }
+    });
+
+    function handleQuickAction(query) {
+        userInput.value = query;
+        handleSendMessage();
+    }
+    
+    // --- Main Functions ---
+    async function handleSendMessage() {
+        const userMessage = userInput.value.trim();
+        if (!userMessage) return;
+
+        addMessageToChat('user', userMessage);
+        userInput.value = '';
+
+        // Check for static info first
+        if (checkForStaticInfo(userMessage)) {
+            return;
+        }
+
+        // Show typing indicator and call API
+        const typingIndicator = addMessageToChat('bot', '...');
+        try {
+            const botResponse = await getBotResponse(userMessage);
+            updateBotMessage(typingIndicator, botResponse);
+        } catch (error) {
+            console.error("API Error:", error);
+            
+            let errorMessage = 'متاسفانه در حال حاضر مشکلی در ارتباط با سرور وجود دارد. لطفا لحظاتی دیگر دوباره تلاش کنید.';
+            
+            // چک کردن خطای مربوط به API Key
+            if (error.message === "AUTH_ERROR") {
+                errorMessage = `
+                    <p class="text-sm">
+                        <strong>خطا در اتصال: کلید API معتبر نیست.</strong>
+                        <br><br>
+                        (این پیام نباید ظاهر شود چون کلید وارد شده است.)
+                    </p>
+                `;
+            }
+            
+            updateBotMessage(typingIndicator, errorMessage);
+        }
+    }
+
+    function checkForStaticInfo(message) {
+        const lowerCaseMessage = message.toLowerCase();
+        
+        // Keywords for working hours
+        const hoursKeywords = ['ساعت', 'زمان', 'وقت', 'باز', 'بسته', 'کاری'];
+        // Keywords for address
+        const addressKeywords = ['آدرس', 'کجا', 'مکان'];
+
+        if (hoursKeywords.some(keyword => lowerCaseMessage.includes(keyword))) {
+            const response = `ساعات کاری داروخانه به شرح زیر است:
+            <br>
+            - صبح: از ساعت ۸:۳۰ تا ۱۳:۳۰
+            <br>
+            - عصر: از ساعت ۱۶:۳۰ تا ۲۲:۰۰`;
+            addMessageToChat('bot', response);
+            return true;
+        }
+
+        if (addressKeywords.some(keyword => lowerCaseMessage.includes(keyword))) {
+            const response = `آدرس داروخانه:
+            <br>
+            دامغان، بلوار آزادی، آزادی ۶`;
+            addMessageToChat('bot', response);
+            return true;
+        }
+
+        return false;
+    }
+
+    async function getBotResponse(userQuery) {
+        // برای این برنامه، از Google Search Grounding استفاده می‌کنیم تا پاسخ‌های به‌روز و دقیق ارائه شود.
+        const payload = {
+            contents: [{ parts: [{ text: userQuery }] }],
+            tools: [{ "google_search": {} }],
+            systemInstruction: {
+                parts: [{ text: systemPrompt }]
+            },
+        };
+
+        const MAX_RETRIES = 3;
+        for (let i = 0; i < MAX_RETRIES; i++) {
+            try {
+                // اگر apiKey خالی باشد، محیط کانواس آن را فراهم می‌کند، در غیر این صورت از کلید کاربر استفاده می‌شود.
+                const finalApiUrl = apiKey ? apiUrl : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=`;
+                
+                const response = await fetch(finalApiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                // 400 or 401 usually indicates a missing or invalid API Key
+                if (response.status === 400 || response.status === 401) {
+                    throw new Error("AUTH_ERROR");
+                }
+
+                if (!response.ok) {
+                    throw new Error(`API request failed with status ${response.status}`);
+                }
+
+                const result = await response.json();
+                const candidate = result.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    return candidate.content.parts[0].text;
+                } else {
+                    // Check if there was an error message in the response body that wasn't caught by response.ok
+                    if (result.error) {
+                       throw new Error(`API Error: ${result.error.message}`);
+                    }
+                    return "پاسخی برای سوال شما یافت نشد. لطفا سوال خود را واضح‌تر بپرسید.";
+                }
+            } catch (error) {
+                if (error.message === "AUTH_ERROR") {
+                    throw new Error("AUTH_ERROR"); // Propagate specific error immediately
+                }
+                
+                if (i < MAX_RETRIES - 1) {
+                    // Exponential backoff
+                    const delay = Math.pow(2, i) * 1000;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                } else {
+                    // Throw the error after the last attempt
+                    throw error;
+                }
+            }
+        }
+    }
+
+    // --- UI Helper Functions ---
+    function addMessageToChat(sender, message) {
+        const messageWrapper = document.createElement('div');
+        let messageElement;
+
+        if (sender === 'user') {
+            messageWrapper.className = 'flex justify-end';
+            messageElement = `
+                <div class="bg-teal-600 text-white p-3 rounded-lg rounded-br-none max-w-md">
+                    <p class="text-sm">${message}</p>
+                </div>
+            `;
+        } else { // bot
+            messageWrapper.className = 'flex items-start gap-3';
+            messageElement = `
+                <div class="bg-teal-500 text-white p-2 rounded-full flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+                </div>
+                <div class="bot-message-content bg-teal-100 text-teal-800 p-3 rounded-lg rounded-tl-none max-w-md">
+                    ${message === '...' ? createTypingIndicator() : `<p class="text-sm">${message}</p>`}
+                </div>
+            `;
+        }
+        
+        messageWrapper.innerHTML = messageElement;
+        chatWindow.appendChild(messageWrapper);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+        
+        return messageWrapper;
+    }
+
+    function updateBotMessage(messageWrapper, newMessage) {
+        const contentDiv = messageWrapper.querySelector('.bot-message-content');
+        if (contentDiv) {
+            // Replace potential markdown lists with HTML lists for better display
+            let formattedMessage = newMessage
+                .replace(/\n/g, '<br>')
+                .replace(/- /g, '<br>• ')
+                .replace(/\* /g, '<br>• ');
+            
+            // If the message is already complex HTML (like the AUTH_ERROR), use it directly
+            if (formattedMessage.includes('<p') || formattedMessage.includes('<strong')) {
+                contentDiv.innerHTML = formattedMessage;
+            } else {
+                contentDiv.innerHTML = `<p class="text-sm">${formattedMessage}</p>`;
+            }
+
+            chatWindow.scrollTop = chatWindow.scrollHeight;
+        }
+    }
+
+    function createTypingIndicator() {
+        return `
+            <div class="flex items-center space-x-1 p-2">
+                <div class="w-2 h-2 bg-teal-400 rounded-full animate-bounce" style="animation-delay: -0.3s;"></div>
+                <div class="w-2 h-2 bg-teal-400 rounded-full animate-bounce" style="animation-delay: -0.15s;"></div>
+                <div class="w-2 h-2 bg-teal-400 rounded-full animate-bounce"></div>
+            </div>
+        `;
+    }
+</script>
+</body>
+</html>
